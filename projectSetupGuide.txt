@@ -1,0 +1,75 @@
+
+# Django Mini Banking Project — Setup Guide
+
+This document explains how to set up and run the Django Banking project with Celery and Redis support.
+
+---
+
+## Step 1 — Create Virtual Environment
+```bash
+python -m venv venv
+```
+
+Activate the virtual environment:
+
+**Windows (PowerShell):**
+```bash
+.env\Scripts\ctivate
+```
+
+**Linux/macOS:**
+```bash
+source venv/bin/activate
+```
+
+---
+
+## Step 2 — Install Dependencies
+```bash
+pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+---
+
+## Step 3 — Run Migrations
+```bash
+python manage.py makemigrations
+python manage.py migrate
+```
+
+---
+
+## Step 4 — Seed Initial Data 
+If your project includes a custom seed command (like `core/management/commands/seed.py`), run:
+```bash
+python manage.py seed
+```
+
+This will create sample users, accounts, and roles (manager, employee, customer).
+
+---
+
+## Step 5 — Run Django Server
+Start the web application:
+```bash
+python manage.py runserver
+```
+
+Now visit:  
+http://127.0.0.1:8000/
+
+---
+
+## Common API Endpoints
+
+| Purpose | Method | URL |
+|----------|---------|------|
+| Register new customer | `POST` | `/api/user/create/` |
+| View account details | `GET` | `/api/account/<customer_id>/` |
+| Add loan | `POST` | `/api/account/add_loan/` |
+| Pay loan | `POST` | `/api/account/pay_loan/` |
+| Update balance (deposit/withdraw) | `POST` | `/api/account/update_balance/` |
+| Apply interest (manager only) | `POST` | `/api/account/apply_interest/` |
+
+---

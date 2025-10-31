@@ -1,0 +1,167 @@
+
+# 🏦 Django Mini Banking Project — Setup Guide
+
+This document explains how to set up and run the Django Banking project with Celery and Redis support.
+
+---
+
+## 🔧 Prerequisites
+Ensure you have the following installed:
+- Python 3.10 or higher
+- pip (Python package installer)
+- Redis server (for Celery tasks)
+- Git (optional, if cloning from a repo)
+
+---
+
+## ⚙️ Step 1 — Clone the Repository (if applicable)
+```bash
+git clone https://github.com/yourusername/banking-project.git
+cd banking-project
+```
+
+If you already have the project folder, skip this step.
+
+---
+
+## 🐍 Step 2 — Create Virtual Environment
+```bash
+python -m venv venv
+```
+
+Activate the virtual environment:
+
+**Windows (PowerShell):**
+```bash
+.env\Scriptsctivate
+```
+
+**Linux/macOS:**
+```bash
+source venv/bin/activate
+```
+
+---
+
+## 📦 Step 3 — Install Dependencies
+```bash
+pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+If you don’t have a `requirements.txt` yet, create one using:
+```bash
+pip freeze --local > requirements.txt
+```
+
+---
+
+## 🗃️ Step 4 — Run Migrations
+```bash
+python manage.py makemigrations
+python manage.py migrate
+```
+
+This will create all database tables for your Django models.
+
+---
+
+## 🌱 Step 5 — Seed Initial Data (optional)
+If your project includes a custom seed command (like `core/management/commands/seed.py`), run:
+```bash
+python manage.py seed
+```
+
+This will create sample users, accounts, and roles (manager, employee, customer).
+
+---
+
+## ⚙️ Step 6 — Start Redis Server
+Ensure Redis is running on port 6379 before starting Celery.
+
+### Windows (if using Redis locally)
+1. Download Redis for Windows (https://github.com/microsoftarchive/redis/releases)
+2. Extract and run:
+   ```bash
+   redis-server.exe
+   ```
+
+### Linux/macOS
+```bash
+sudo service redis-server start
+```
+or
+```bash
+redis-server
+```
+
+---
+
+## 🧠 Step 7 — Start Celery Worker
+Start a Celery worker process to handle async tasks (like interest calculation):
+
+```bash
+python -m celery -A banking worker -l info -P solo
+```
+
+**Note:** Replace `banking` with your actual project name if it differs.
+
+Keep this terminal open and running while you work.
+
+---
+
+## 🚀 Step 8 — Run Django Server
+Start the web application:
+```bash
+python manage.py runserver
+```
+
+Now visit:  
+👉 http://127.0.0.1:8000/
+
+---
+
+## ✅ Common API Endpoints
+
+| Purpose | Method | URL |
+|----------|---------|------|
+| Register new customer | `POST` | `/api/user/create/` |
+| View account details | `GET` | `/api/account/<customer_id>/` |
+| Add loan | `POST` | `/api/account/add_loan/` |
+| Pay loan | `POST` | `/api/account/pay_loan/` |
+| Update balance (deposit/withdraw) | `POST` | `/api/account/update_balance/` |
+| Apply interest (manager only) | `POST` | `/api/account/apply_interest/` |
+
+---
+
+## 💡 Notes
+- Run Celery worker **before** applying interest.
+- Ensure Redis is running — otherwise, Celery will fall back to synchronous execution.
+- Each customer automatically gets a `BankAccount` when created.
+- Only employees and managers can add loans or update balances.
+
+---
+
+## 🧾 Example Superuser Creation
+```bash
+python manage.py createsuperuser
+```
+
+Then log in at:
+👉 http://127.0.0.1:8000/admin/
+
+---
+
+## 🧹 Optional — Clean/Rebuild Database
+```bash
+python manage.py flush
+python manage.py makemigrations
+python manage.py migrate
+python manage.py seed
+```
+
+---
+
+✅ **You’re all set!**  
+Start the Redis server, Celery worker, and Django app, and your banking system will be live.
+
